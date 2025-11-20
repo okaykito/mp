@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Certificate</title>
+<script
+src="https://cdn.jsdelivr.net/npm/web3/dist/web3.min.js"></script>
+<script
+src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+</head>
+<body>
+<h1>Add Certificate</h1>
+<button onclick="connectWallet()">Connect MetaMask</button>
+<p id="acc"></p>
+<input id="name" placeholder="Name"><br><br>
+<input id="details" placeholder="Course / Details"><br><br>
+<input type="date" id="dob"><br><br>
+<input type="file" id="file"><br><br>
+<button onclick="uploadCert()">Upload</button>
+<p id="result"></p>
+<canvas id="qr"></canvas>
+<script src="app.js"></script>
+</body>
+</html>
