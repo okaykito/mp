@@ -1,5 +1,5 @@
 
-const CONTRACT_ADDRESS = "0xb8E290D2b903037B0A4d832D6048353739CC6ABb";
+const CONTRACT_ADDRESS = "0x230c95F94ec0B6C33f33a736d466FAe5B1B1dd6d";
 const CONTRACT_ABI = [
    {
       "anonymous": false,
@@ -278,6 +278,39 @@ async function uploadFile() {
 
 
 
+// async function viewFile() {
+//   const id = document.getElementById("fileId").value.trim();
+//   if (!id) {
+//     alert("Enter file ID");
+//     return;
+//   }
+
+//   try {
+//     const res = await contract.methods.getFile(id).call();
+//     const [title, description, subject, ipfsHash, uploadedAt, uploader] = res;
+
+//     const output = document.getElementById("output");
+//     const date = new Date(Number(uploadedAt) * 1000);
+
+//     output.innerHTML =
+//       "<b>Title:</b> " + title + "<br>" +
+//       "<b>Description:</b> " + description + "<br>" +
+//       "<b>Subject:</b> " + subject + "<br>" +
+//       "<b>Uploader:</b> " + uploader + "<br>" +
+//       "<b>Uploaded At:</b> " + date.toLocaleString() + "<br>" +
+//       `<b>File:</b> <a href="https://gateway.pinata.cloud/ipfs/${ipfsHash}" target="_blank">Open on IPFS</a>`;
+
+//     const url =
+//       window.location.origin + "/view.html?id=" + encodeURIComponent(id);
+//     QRCode.toCanvas(document.getElementById("qr"), url);
+//   } catch (err) {
+//     console.error(err);
+//     document.getElementById("output").innerText =
+//       "File not found or error reading from contract.";
+//   }
+// }
+
+
 async function viewFile() {
   const id = document.getElementById("fileId").value.trim();
   if (!id) {
@@ -287,7 +320,9 @@ async function viewFile() {
 
   try {
     const res = await contract.methods.getFile(id).call();
-    const [title, description, subject, ipfsHash, uploadedAt, uploader] = res;
+
+    // web3 v1 gives both index keys and named keys; we use the named ones
+    const { title, description, subject, ipfsHash, uploadedAt, uploader } = res;
 
     const output = document.getElementById("output");
     const date = new Date(Number(uploadedAt) * 1000);
@@ -304,8 +339,8 @@ async function viewFile() {
       window.location.origin + "/view.html?id=" + encodeURIComponent(id);
     QRCode.toCanvas(document.getElementById("qr"), url);
   } catch (err) {
-    console.error(err);
+    console.error("getFile error:", err);
     document.getElementById("output").innerText =
-      "File not found or error reading from contract.";
+      err && err.message ? err.message : "Unknown error";
   }
 }

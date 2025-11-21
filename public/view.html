@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>View File</title>
-  <script src="https://cdn.jsdelivr.net/npm/web3@3/dist/web3.min.js"></script>
+  <title>View Study Material</title>
+  <!-- same Web3 + QR as index.html -->
+  <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
 </head>
 <body>
@@ -16,18 +17,21 @@
 
   <script src="app.js"></script>
   <script>
+    // Initialise web3 + contract when this page loads
     window.addEventListener("load", async () => {
       if (!window.ethereum) {
         alert("MetaMask is required");
         return;
       }
 
+      // same pattern as connectWallet, but without UI text
       web3 = new Web3(window.ethereum);
       await window.ethereum.request({ method: "eth_requestAccounts" });
       const accounts = await web3.eth.getAccounts();
       account = accounts[0];
       contract = new web3.eth.Contract(CONTRACT_ABI, CONTRACT_ADDRESS);
 
+      // If URL has ?id=..., auto-fill and auto-view
       const params = new URLSearchParams(window.location.search);
       const idFromUrl = params.get("id");
       if (idFromUrl) {
