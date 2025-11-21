@@ -2,74 +2,69 @@
 pragma solidity ^0.8.0;
 
 contract CertificateStorage {
-    
-    // Define the structure for a certificate
-    struct Certificate {
-        string name;
-        string details;
-        string dob;
+    struct FileMeta {
+        string title;
+        string description;
+        string subject;     // course / tag / topic
         string ipfsHash;
+        uint256 uploadedAt;
         address uploader;
     }
 
-    // Mapping from certificate ID (string) to the Certificate structure
-    mapping(string => Certificate) public certificates;
+    mapping(string => FileMeta) public files;
+    mapping(address => string[]) public filesByUser;
 
-    /**
-     * @dev Adds a new certificate record to the contract.
-     * @param _id A unique identifier for the certificate.
-     * @param _name The name of the certificate holder.
-     * @param _details Descriptive details about the certificate.
-     * @param _dob The date of birth of the certificate holder.
-     * @param _ipfsHash The IPFS hash pointing to the document content.
-     */
-    function addCertificate(
-        string memory _id,
-        string memory _name,
-        string memory _details,
-        string memory _dob,
-        string memory _ipfsHash
-    ) public {
-        // Require that a certificate with this ID does not already exist
-        require(bytes(certificates[_id].name).length == 0, "Certificate Exists");
+    event FileUploaded(string id, address uploader, string title, string subject);
 
-        // Store the new certificate
-        certificates[_id] = Certificate(
-            _name,
-            _details,
-            _dob,
-            _ipfsHash,
-            msg.sender // Automatically set the uploader to the transaction sender
+    function uploadFile(
+        string memory id,
+        string memory title,
+        string memory description,
+        string memory subject,
+        string memory ipfsHash
+    ) external {
+        require(files[id].uploader == address(0), "ID already exists");
+
+        files[id] = FileMeta({
+            title: title,
+            description: description,
+            subject: subject,
+            ipfsHash: ipfsHash,
+            uploadedAt: block.timestamp,
+            uploader: msg.sender
+        });
+
+        filesByUser[msg.sender].push(id);
+
+        emit FileUploaded(id, msg.sender, title, subject);
+    }
+
+    function getFile(string memory id)
+        external
+        view
+        returns (
+            string memory title,
+            string memory description,
+            string memory subject,
+            string memory ipfsHash,
+            uint256 uploadedAt,
+            address uploader
+        )
+    {
+        FileMeta storage f = files[id];
+        require(f.uploader != address(0), "File not found");
+
+        return (
+            f.title,
+            f.description,
+            f.subject,
+            f.ipfsHash,
+            f.uploadedAt,
+            f.uploader
         );
     }
 
-    /**
-     * @dev Retrieves a certificate based on its ID.
-     * @param _id The unique identifier of the certificate.
-     * @return name, details, dob, ipfsHash, uploader The certificate details.
-     */
-    function getCertificate(string memory _id)
-        public
-        view
-        returns (
-            string memory,
-            string memory,
-            string memory,
-            string memory,
-            address
-        )
-    {
-        Certificate memory cert = certificates[_id];
-        
-        // Require that a certificate with this ID exists
-        require(bytes(cert.name).length != 0, "Certificate Not Found");
-
-        return (
-            cert.name,
-            cert.details,
-            cert.dob,
-            cert.ipfsHash,
-            cert.uploader
-        );
+    function getMyFiles() external view returns (string[] memory) {
+        return filesByUser[msg.sender];
     }
 }

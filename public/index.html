@@ -1,23 +1,28 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Add Certificate</title>
-<script
-src="https://cdn.jsdelivr.net/npm/web3/dist/web3.min.js"></script>
-<script
-src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <title>Upload Study Material</title>
+  
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
 </head>
 <body>
-<h1>Add Certificate</h1>
-<button onclick="connectWallet()">Connect MetaMask</button>
-<p id="acc"></p>
-<input id="name" placeholder="Name"><br><br>
-<input id="details" placeholder="Course / Details"><br><br>
-<input type="date" id="dob"><br><br>
-<input type="file" id="file"><br><br>
-<button onclick="uploadCert()">Upload</button>
-<p id="result"></p>
-<canvas id="qr"></canvas>
-<script src="app.js"></script>
+  <h1>Upload Study Material</h1>
+
+  <button onclick="connectWallet()">Connect Wallet</button>
+  <p id="acc"></p>
+
+  <input id="title" placeholder="Title"><br><br>
+  <input id="subject" placeholder="Subject / Course"><br><br>
+  <textarea id="description" placeholder="Description"></textarea><br><br>
+
+  <input id="file" type="file"><br><br>
+
+  <button onclick="uploadFile()">Upload</button>
+
+  <p id="result"></p>
+  <canvas id="qr"></canvas>
+
+  <script src="app.js"></script>
 </body>
 </html>

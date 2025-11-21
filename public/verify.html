@@ -1,18 +1,44 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Verify Certificate</title>
-<script
-src="https://cdn.jsdelivr.net/npm/web3/dist/web3.min.js"></script>
-<script
-src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <title>Verify Certificate</title>
+  <script src="https://cdn.jsdelivr.net/npm/web3@3/dist/web3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
 </head>
 <body>
-<h1>Verify Certificate</h1>
-<input id="certId" placeholder="Enter Certificate ID">
-<button onclick="verifyCert()">Verify</button>
-<div id="output"></div>
-<canvas id="qr"></canvas>
-<script src="app.js"></script>
+  <h1>Verify Certificate</h1>
+
+  <input id="certId" placeholder="Enter Certificate ID">
+  <button onclick="verifyCert()">Verify</button>
+
+  <div id="output"></div>
+  <canvas id="qr"></canvas>
+
+  <script src="app.js"></script>
+
+  <script>
+    // Auto-init ONLY on verify.html
+    window.addEventListener("load", async () => {
+      if (!window.ethereum) {
+        alert("MetaMask is required to verify certificates.");
+        return;
+      }
+
+      // use the same globals as app.js
+      web3 = new Web3(window.ethereum);
+      await window.ethereum.request({ method: "eth_requestAccounts" });
+      const accounts = await web3.eth.getAccounts();
+      account = accounts[0];
+      contract = new web3.eth.Contract(CONTRACT_ABI, CONTRACT_ADDRESS);
+
+      // if URL has ?id=..., prefill and auto-verify
+      const params = new URLSearchParams(window.location.search);
+      const idFromUrl = params.get("id");
+      if (idFromUrl) {
+        document.getElementById("certId").value = idFromUrl;
+        verifyCert();
+      }
+    });
+  </script>
 </body>
 </html>
