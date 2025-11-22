@@ -1,5 +1,5 @@
 
-const CONTRACT_ADDRESS = "0x230c95F94ec0B6C33f33a736d466FAe5B1B1dd6d";
+const CONTRACT_ADDRESS = "0xD3E9eE51F252e976ebD5bb5FB9e9A79AeC3214D6";
 const CONTRACT_ABI = [
    {
       "anonymous": false,
